@@ -2,6 +2,9 @@
 
 Mỗi lần sửa skill: tăng `version` trong `plugins/whitebox-api-audit/.claude-plugin/plugin.json` và ghi vào đây.
 
+## 1.2.0
+- Nhóm lỗi Injection: thêm **Stored XSS qua HTML người dùng soạn** — rà cả bộ lọc backend (allowlist vs danh sách cấm; vector `<iframe srcdoc>` lồng, `<svg><script>`, `<base>`, `formaction`) lẫn nơi render frontend (`dangerouslySetInnerHTML`, `v-html`, `<iframe srcDoc>` thiếu `sandbox`), và khai thác chéo người dùng chuỗi với token lộ ở endpoint session.
+
 ## 1.1.0
 - Đổi tên thống nhất: repo, marketplace, plugin và skill đều là `whitebox-api-audit` (trước là `whitebox-audit` / `offsec-skills`).
 - Đọc scope Excel không cần thư viện; đối chiếu hợp đồng API trước khi báo lỗi.

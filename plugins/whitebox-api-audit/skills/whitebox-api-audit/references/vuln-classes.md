@@ -33,6 +33,11 @@ Không coi `Pageable`, `Sort` hay `NamedParameterJdbcTemplate` là an toàn mặ
 
 Ngoài SQL, kiểm tra thêm: command injection (tham số đưa vào CLI như wkhtmltopdf), SSRF (URL hoặc callback do người dùng kiểm soát), path traversal (kiểm tra prefix không có dấu phân cách, `..`, đường dẫn tuyệt đối), template injection, XSS lưu trữ qua dữ liệu admin.
 
+**Stored XSS qua HTML người dùng soạn** (nội dung email/CMS, template, chữ ký, comment): rà **cả hai phía**, đừng chỉ đọc bộ lọc rồi kết luận an toàn.
+- **Bộ lọc (backend):** là allowlist thẻ/thuộc tính (Jsoup `Safelist`, DOMPurify cấu hình chặt) hay danh sách cấm? Danh sách cấm hầu như luôn sót. Thử các vector hay bị bỏ: `<iframe srcdoc="...">` lồng (srcdoc là HTML mã hóa thực thể nên bộ lọc quét `<script>` không thấy, và srcdoc không phải thuộc tính URL), `<svg><script>`, `<math>`, `<base href>`, `<meta http-equiv=refresh>`, `<object>/<embed>`, `style` có `url(javascript:)`/`expression()`, thuộc tính `on*` trên thẻ lạ. Nếu bộ lọc chỉ chặn scheme nguy hiểm trên vài thuộc tính (`href/src/action`), nó bỏ sót `srcdoc` và `formaction`.
+- **Nơi render (frontend):** liệt kê mọi `dangerouslySetInnerHTML`, `v-html`, `innerHTML`/`outerHTML`/`insertAdjacentHTML`, `document.write`, và `<iframe srcDoc>`. Với iframe xem trước nội dung do người dùng kiểm soát, bắt buộc có `sandbox` **không** kèm `allow-scripts` (và không `allow-scripts allow-same-origin` cùng lúc). Một iframe `srcDoc` không `sandbox` = script chạy cùng origin ứng dụng.
+- **Chéo người dùng:** người render có khác người soạn không (tác giả soạn → người duyệt/admin mở xem trước)? Nếu có, mức độ cao hơn self-XSS. Chuỗi khai thác mạnh: XSS trong origin đọc token ở endpoint session (xem nhóm "Token lộ ra trình duyệt") → chiếm phiên nạn nhân.
+
 ## Dữ liệu và cấu hình
 - Lộ dữ liệu nhạy cảm: API trả về secret, mật khẩu hoặc API key (kể cả dạng "mã hóa" nhưng có key đoán được).
 - Mật mã yếu: IV cố định, không có MAC, ECB, key rỗng hoặc mặc định, key suy ra từ dữ liệu công khai.

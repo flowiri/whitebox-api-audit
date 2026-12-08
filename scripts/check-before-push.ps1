@@ -55,16 +55,16 @@ foreach ($p in $secretPatterns) {
 
 # 6. Đã tăng version chưa (so với origin/main, nếu có)
 if (Test-Path '.git') {
-    # PowerShell 5.1 + ErrorActionPreference=Stop coi stderr của git là lỗi, nên tạm hạ xuống.
+    # PowerShell 5.1 + ErrorActionPreference=Stop coi stderr của git là lỗi, nên tạm hạ xuống cho cả khối.
     $ErrorActionPreference = 'Continue'
     $remoteJson = git show 'origin/main:plugins/whitebox-api-audit/.claude-plugin/plugin.json' 2>$null
     $showExit = $LASTEXITCODE
-    $ErrorActionPreference = 'Stop'
     if ($showExit -eq 0 -and $remoteJson) {
         $remoteVersion = ($remoteJson -join "`n" | ConvertFrom-Json).version
         $changed = git diff --name-only 'origin/main' -- plugins 2>$null
         if ($changed -and $remoteVersion -eq $version) { $errors += "plugins/ đã đổi nhưng version vẫn là $version – tăng version trong plugin.json và ghi CHANGELOG.md" }
     }
+    $ErrorActionPreference = 'Stop'
 }
 
 # 7. (Tùy chọn) Đóng gói zip skill độc lập cho claude.ai / cài tay
