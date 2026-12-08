@@ -1,0 +1,15 @@
+# Changelog
+
+Mỗi lần sửa skill: tăng `version` trong `plugins/whitebox-api-audit/.claude-plugin/plugin.json` và ghi vào đây.
+
+## 1.1.0
+- Đổi tên thống nhất: repo, marketplace, plugin và skill đều là `whitebox-api-audit` (trước là `whitebox-audit` / `offsec-skills`).
+- Đọc scope Excel không cần thư viện; đối chiếu hợp đồng API trước khi báo lỗi.
+- Liệt kê mọi đường tới cùng một thao tác; thử vòng lặp phân quyền trên tập rỗng.
+- Hành vi framework: Next.js catch-all + WHATWG URL, Spring Security 6 / Boot 4 `StrictHttpFirewall`.
+- Nhóm lỗi mới: trusted header, BFF ghép path, token lộ ở session endpoint, rate limit theo XFF, open redirect qua short link, endpoint không xác thực tích điểm, controller mock ở production.
+- Case study ẩn danh BFF + trusted header; script mẫu `proxy-path-normalization-sim.mjs`.
+- Bước 5 chạy được khi không cài agent (dùng `agents/audit-verifier.md` đi kèm skill).
+
+## 1.0.0
+- Bản đầu: SKILL.md, references, agent audit-verifier.

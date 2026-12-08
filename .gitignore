@@ -1,0 +1,5 @@
+# Danh sách từ khóa cấm (tên khách hàng, domain...) – chỉ để trên máy, KHÔNG commit
+.denylist.txt
+dist/
+audit-work/
+*.zip
