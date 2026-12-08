@@ -14,6 +14,7 @@ plugins/whitebox-api-audit/
   .claude-plugin/plugin.json             tên + version của plugin
   agents/audit-verifier.md               subagent (Claude Code)
   skills/whitebox-api-audit/             skill; tự chứa được, có bản copy agents/audit-verifier.md
+scripts/install.ps1                      cài ở cấp user + bật auto-update
 scripts/check-before-push.ps1            kiểm tra trước khi push
 .githooks/pre-push                       hook gọi script trên
 CHANGELOG.md
@@ -21,14 +22,33 @@ CHANGELOG.md
 
 ## Cài đặt (người dùng)
 
-Trong `claude` ở terminal:
+Cách nhanh nhất: chạy trong PowerShell (cài ở cấp user, dùng cho mọi dự án, **bật sẵn auto-update**):
+
+```powershell
+irm https://raw.githubusercontent.com/flowiri/whitebox-api-audit/main/scripts/install.ps1 | iex
+```
+
+Hoặc cài tay trong `claude` ở terminal:
 
 ```
 /plugin marketplace add flowiri/whitebox-api-audit
 /plugin install whitebox-api-audit@whitebox-api-audit
 ```
 
-Sau đó vào `/plugin` → **Marketplaces** → `whitebox-api-audit` và bật **auto-update** (marketplace bên thứ ba mặc định tắt).
+rồi vào `/plugin` → **Marketplaces** → `whitebox-api-audit` và bật **auto-update** (marketplace bên thứ ba mặc định tắt).
+
+Auto-update là cài đặt phía người dùng: repo (marketplace.json) không tự bật được. Nó nằm ở trường `autoUpdate` của marketplace trong settings, ví dụ `~/.claude/settings.json`:
+
+```json
+"extraKnownMarketplaces": {
+  "whitebox-api-audit": {
+    "source": { "source": "github", "repo": "flowiri/whitebox-api-audit" },
+    "autoUpdate": true
+  }
+}
+```
+
+Khi `autoUpdate` được đặt trong file settings, giao diện `/plugin` không đổi được nữa; muốn tắt thì sửa file đó.
 
 - Repo private: máy phải truy cập được GitHub (`gh auth login` hoặc git credential manager). Để auto-update chạy nền, đặt `GITHUB_TOKEN` trong biến môi trường.
 - Cập nhật thủ công: `/plugin marketplace update whitebox-api-audit`.
@@ -42,7 +62,8 @@ Thêm vào `.claude/settings.json` của repo dự án:
 {
   "extraKnownMarketplaces": {
     "whitebox-api-audit": {
-      "source": { "source": "github", "repo": "flowiri/whitebox-api-audit" }
+      "source": { "source": "github", "repo": "flowiri/whitebox-api-audit" },
+      "autoUpdate": true
     }
   },
   "enabledPlugins": { "whitebox-api-audit@whitebox-api-audit": true }
