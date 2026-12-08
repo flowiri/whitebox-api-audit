@@ -24,7 +24,7 @@ CHANGELOG.md
 Trong `claude` ở terminal:
 
 ```
-/plugin marketplace add <owner>/whitebox-api-audit
+/plugin marketplace add flowiri/whitebox-api-audit
 /plugin install whitebox-api-audit@whitebox-api-audit
 ```
 
@@ -42,7 +42,7 @@ Thêm vào `.claude/settings.json` của repo dự án:
 {
   "extraKnownMarketplaces": {
     "whitebox-api-audit": {
-      "source": { "source": "github", "repo": "<owner>/whitebox-api-audit" }
+      "source": { "source": "github", "repo": "flowiri/whitebox-api-audit" }
     }
   },
   "enabledPlugins": { "whitebox-api-audit@whitebox-api-audit": true }
