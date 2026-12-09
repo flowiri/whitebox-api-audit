@@ -62,6 +62,8 @@ Script và bảng kết quả cũng là bằng chứng cho finding và cho bư�
 
 Kết hợp kết quả Bước 1–3: mọi lối vào không có điểm ra quyết định, mọi điểm fail-open, mọi điểm thiếu chuẩn hóa đều phải dẫn tới finding hoặc tới một kết luận "an toàn" kèm input đã thử.
 
+Khi có source frontend, liệt kê các **điểm render HTML** như một loại điểm ra quyết định: `dangerouslySetInnerHTML`, `v-html`, `innerHTML`/`outerHTML`/`insertAdjacentHTML`, `document.write`, `<iframe srcDoc>`, và mọi widget HTML/rich-text/khảo sát của thư viện bên thứ ba. Với mỗi điểm: dữ liệu đến từ đâu (người dùng khác soạn?), có sanitize không (allowlist hay danh sách cấm; DOMPurify có thật sự được nạp không), iframe có `sandbox` không `allow-scripts` không, và cùng component đó có render cho **trang công khai** không. Đây là nhóm hay bị bỏ sót vì "đọc thấy có sanitizer rồi cho là an toàn" — phải chạy thử payload (xem `references/vuln-classes.md`, mục Stored XSS).
+
 Mỗi cơ chế bypass khác nhau là **một finding riêng**, kể cả khi cùng hậu quả với finding khác. Ví dụ "route chưa khai báo không được bảo vệ" và "route đã khai báo bị vượt qua bằng biến thể path" là hai finding, vì cách sửa khác nhau: sửa xong cái thứ nhất thì cái thứ hai vẫn còn.
 
 ## Bước 5 – Phản biện bằng verifier

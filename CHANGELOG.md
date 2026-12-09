@@ -2,6 +2,10 @@
 
 Mỗi lần sửa skill: tăng `version` trong `plugins/whitebox-api-audit/.claude-plugin/plugin.json` và ghi vào đây.
 
+## 1.3.0
+- Bước 4: coi các điểm render HTML (`dangerouslySetInnerHTML`, `v-html`, `innerHTML`, `<iframe srcDoc>`, widget HTML/khảo sát/rich-text bên thứ ba) là một loại điểm ra quyết định phải rà.
+- Nhóm Stored XSS: thêm mục thư viện bên thứ ba render HTML thô khi thiếu DOMPurify (SurveyJS `html`-question, `allowHtmlInTitles`, markdown), kiểm cả trang công khai, và nhắc chạy thử payload thay vì chỉ đọc sanitizer.
+
 ## 1.2.0
 - Nhóm lỗi Injection: thêm **Stored XSS qua HTML người dùng soạn** — rà cả bộ lọc backend (allowlist vs danh sách cấm; vector `<iframe srcdoc>` lồng, `<svg><script>`, `<base>`, `formaction`) lẫn nơi render frontend (`dangerouslySetInnerHTML`, `v-html`, `<iframe srcDoc>` thiếu `sandbox`), và khai thác chéo người dùng chuỗi với token lộ ở endpoint session.
 

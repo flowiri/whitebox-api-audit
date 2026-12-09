@@ -1,6 +1,6 @@
 {
   "name": "whitebox-api-audit",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Whitebox security audit cho source API (báo cáo tiếng Việt: CWE, mô tả, khắc phục, greybox test, vị trí code) kèm subagent audit-verifier để phản biện kết luận.",
   "author": {
     "name": "offsec"
