@@ -5,8 +5,9 @@ param([switch]$BuildZip)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
-$plugin = 'plugins/whitebox-api-audit'
+$plugin = 'plugins/offsec-skills'
 $skill = "$plugin/skills/whitebox-api-audit"
+$skillNames = @('whitebox-api-audit', 'website-crawler')
 $errors = @()
 $warnings = @()
 
@@ -17,11 +18,15 @@ foreach ($f in @('.claude-plugin/marketplace.json', "$plugin/.claude-plugin/plug
 }
 $version = (Get-Content "$plugin/.claude-plugin/plugin.json" -Raw -Encoding UTF8 | ConvertFrom-Json).version
 
-# 2. SKILL.md: không BOM, có frontmatter name/description
-$bytes = [System.IO.File]::ReadAllBytes((Join-Path $root "$skill/SKILL.md"))
-if ($bytes.Length -ge 3 -and $bytes[0] -eq 0xEF -and $bytes[1] -eq 0xBB -and $bytes[2] -eq 0xBF) { $errors += 'SKILL.md có BOM (frontmatter có thể không được nhận)' }
-$skillText = Get-Content "$skill/SKILL.md" -Raw -Encoding UTF8
-if ($skillText -notmatch '(?s)^---\s*\r?\nname:\s*whitebox-api-audit\s*\r?\ndescription:\s*\S.*?\r?\n---') { $errors += 'SKILL.md thiếu frontmatter name/description' }
+# 2. Mỗi SKILL.md: không BOM, có frontmatter name (trùng tên thư mục)/description
+foreach ($s in $skillNames) {
+    $md = "$plugin/skills/$s/SKILL.md"
+    if (-not (Test-Path $md)) { $errors += "Thiếu $md"; continue }
+    $bytes = [System.IO.File]::ReadAllBytes((Join-Path $root $md))
+    if ($bytes.Length -ge 3 -and $bytes[0] -eq 0xEF -and $bytes[1] -eq 0xBB -and $bytes[2] -eq 0xBF) { $errors += "$md có BOM (frontmatter có thể không được nhận)" }
+    $skillText = Get-Content $md -Raw -Encoding UTF8
+    if ($skillText -notmatch "(?s)^---\s*\r?\nname:\s*$([regex]::Escape($s))\s*\r?\ndescription:\s*\S.*?\r?\n---") { $errors += "$md thiếu frontmatter name/description" }
+}
 
 # 3. Hai bản audit-verifier phải giống nhau (bản trong plugin cho subagent, bản trong skill cho dùng độc lập)
 $a = (Get-FileHash "$plugin/agents/audit-verifier.md").Hash
@@ -57,7 +62,7 @@ foreach ($p in $secretPatterns) {
 if (Test-Path '.git') {
     # PowerShell 5.1 + ErrorActionPreference=Stop coi stderr của git là lỗi, nên tạm hạ xuống cho cả khối.
     $ErrorActionPreference = 'Continue'
-    $remoteJson = git show 'origin/main:plugins/whitebox-api-audit/.claude-plugin/plugin.json' 2>$null
+    $remoteJson = git show "origin/main:$plugin/.claude-plugin/plugin.json" 2>$null
     $showExit = $LASTEXITCODE
     if ($showExit -eq 0 -and $remoteJson) {
         $remoteVersion = ($remoteJson -join "`n" | ConvertFrom-Json).version
@@ -70,10 +75,12 @@ if (Test-Path '.git') {
 # 7. (Tùy chọn) Đóng gói zip skill độc lập cho claude.ai / cài tay
 if ($BuildZip -and $errors.Count -eq 0) {
     New-Item -ItemType Directory -Force dist | Out-Null
-    $zip = "dist/whitebox-api-audit-$version.zip"
-    if (Test-Path $zip) { Remove-Item $zip }
-    Compress-Archive -Path $skill -DestinationPath $zip
-    Write-Host "Đã tạo $zip"
+    foreach ($s in $skillNames) {
+        $zip = "dist/$s-$version.zip"
+        if (Test-Path $zip) { Remove-Item $zip }
+        Compress-Archive -Path "$plugin/skills/$s" -DestinationPath $zip
+        Write-Host "Đã tạo $zip"
+    }
 }
 
 foreach ($w in $warnings) { Write-Host "CẢNH BÁO: $w" -ForegroundColor Yellow }

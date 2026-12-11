@@ -1,6 +1,11 @@
 # Changelog
 
-Mỗi lần sửa skill: tăng `version` trong `plugins/whitebox-api-audit/.claude-plugin/plugin.json` và ghi vào đây.
+Mỗi lần sửa skill: tăng `version` trong `plugins/offsec-skills/.claude-plugin/plugin.json` và ghi vào đây.
+
+## 2.0.0
+- Đổi tên marketplace và plugin thành `offsec-skills` ; repo GitHub đổi thành `flowiri/offsec-skills` (GitHub chuyển hướng từ tên cũ). Người dùng bản cũ cần gỡ và cài lại (xem README).
+- Skill mới `website-crawler`: trace API qua thao tác UI thật (Claude in Chrome), nguyên tắc an toàn (chỉ liệt kê API ảnh hưởng availability/gửi ra ngoài, tiền tố dữ liệu test, dọn dẹp, không click DOM), playbook thao tác UI, định dạng Excel inventory; script `build_inventory.py` dựng workbook, chia việc N người theo mục trọn vẹn và xuất danh sách `METHOD /path`.
+- `check-before-push.ps1` kiểm frontmatter của mọi skill và đóng zip riêng từng skill.
 
 ## 1.3.0
 - Bước 4: coi các điểm render HTML (`dangerouslySetInnerHTML`, `v-html`, `innerHTML`, `<iframe srcDoc>`, widget HTML/khảo sát/rich-text bên thứ ba) là một loại điểm ra quyết định phải rà.

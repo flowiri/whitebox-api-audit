@@ -1,14 +1,16 @@
 {
-  "name": "whitebox-api-audit",
-  "owner": { "name": "offsec" },
+  "name": "offsec-skills",
+  "owner": {
+    "name": "offsec"
+  },
   "metadata": {
-    "description": "Skill và agent nội bộ cho whitebox security audit."
+    "description": "Skill và agent nội bộ cho kiểm thử bảo mật: whitebox audit source API và trace API qua UI."
   },
   "plugins": [
     {
-      "name": "whitebox-api-audit",
-      "source": "./plugins/whitebox-api-audit",
-      "description": "Whitebox API security audit (báo cáo tiếng Việt) + subagent audit-verifier"
+      "name": "offsec-skills",
+      "source": "./plugins/offsec-skills",
+      "description": "Skills: whitebox-api-audit (audit source API, báo cáo tiếng Việt) + website-crawler (trace API qua UI, xuất inventory Excel); subagent audit-verifier"
     }
   ]
 }

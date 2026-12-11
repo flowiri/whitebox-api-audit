@@ -1,10 +1,10 @@
-# Install the whitebox-api-audit plugin at user scope (all projects) with marketplace auto-update enabled.
-# Run:  irm https://raw.githubusercontent.com/flowiri/whitebox-api-audit/main/scripts/install.ps1 | iex
+# Install the offsec-skills plugin (skills: whitebox-api-audit, website-crawler) at user scope (all projects) with marketplace auto-update enabled.
+# Run:  irm https://raw.githubusercontent.com/flowiri/offsec-skills/main/scripts/install.ps1 | iex
 #   or: powershell -ExecutionPolicy Bypass -File scripts\install.ps1
 # ASCII only, no BOM: a BOM breaks `irm | iex`.
 $ErrorActionPreference = 'Stop'
-$name = 'whitebox-api-audit'
-$repo = 'flowiri/whitebox-api-audit'
+$name = 'offsec-skills'
+$repo = 'flowiri/offsec-skills'
 
 if (-not (Get-Command claude -ErrorAction SilentlyContinue)) { throw 'claude command not found. Install Claude Code first.' }
 

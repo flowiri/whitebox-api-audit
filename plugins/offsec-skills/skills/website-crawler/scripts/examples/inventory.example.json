@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "system": "Example Portal – menu Đơn hàng",
+    "host": "app.example.com",
+    "role": "Admin (tester01)",
+    "info": [
+      ["Phương pháp", "Thao tác UI thật trong Chrome đã đăng nhập, bắt request sau mỗi bước; bổ sung bằng đọc JS bundle."],
+      ["Quy ước dữ liệu test", "Mọi bản ghi tạo ra bắt đầu bằng 'PENTEST'; đã xóa sau khi test nếu UI cho phép."]
+    ]
+  },
+  "apis": [
+    {"menu": "Đơn hàng", "screen": "Danh sách", "method": "GET", "path": "/api/v1/orders",
+     "params": "Query: page, size, q", "flow": "Mở menu Đơn hàng", "http": "200", "source": "called"},
+    {"menu": "Đơn hàng", "screen": "Danh sách › Tạo mới", "method": "POST", "path": "/api/v1/orders",
+     "params": "Body: {name, items[]}", "flow": "'Tạo mới' > nhập 'PENTEST order 01' > 'Lưu'", "http": "201", "source": "called"},
+    {"menu": "Đơn hàng", "screen": "Chi tiết", "method": "GET/PUT", "path": "/api/v1/orders/{id}",
+     "flow": "Mở đơn > sửa tên > 'Lưu'", "http": "200", "source": "called"},
+    {"menu": "Đơn hàng", "screen": "Chi tiết", "method": "POST", "path": "/api/v1/orders/{id}/notify",
+     "flow": "Chi tiết > 'Gửi email khách'", "source": "skip",
+     "skip_reason": "Gửi email ra ngoài cho khách thật – chỉ liệt kê."},
+    {"menu": "Báo cáo", "screen": "Tổng quan", "method": "GET", "path": "/api/v1/reports/export",
+     "flow": "Không thấy nút trên UI với vai trò hiện tại", "source": "js"}
+  ],
+  "test_data": [
+    {"type": "Đơn hàng", "name": "PENTEST order 01", "id": "00000000-0000-0000-0000-000000000001",
+     "status": "ĐÃ XÓA", "note": "Xóa qua UI"},
+    {"type": "Đơn hàng", "name": "PENTEST order 02", "id": "00000000-0000-0000-0000-000000000002",
+     "status": "Còn (đã lưu trữ)", "note": "UI không có xóa cứng", "remaining": true}
+  ]
+}
