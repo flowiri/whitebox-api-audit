@@ -7,7 +7,15 @@ Mục đích: biến việc "đọc thấy hợp lý" thành "đã chạy thử 
 Áp dụng khi quyết định = code + dữ liệu: bảng rule của proxy/gateway, route map, policy file, seed permission, allowlist.
 
 1. **Sao chép đúng logic.** Đọc hàm so khớp và chép lại từng điều kiện: cách so prefix (theo segment hay theo ký tự), cách so suffix/contains, việc trim hay không trim, cách đếm segment, so sánh có phân biệt hoa/thường không, và **thứ tự ưu tiên khi nhiều rule cùng khớp** (gồm cả tính ổn định của sort: LINQ `OrderBy` ổn định, nên khi bằng nhau thì giữ thứ tự trong config).
-2. **Mỗi rule là một test case.** Từ mỗi rule, sinh ra path mẫu mà rule đó được viết cho (thay `{id}` bằng giá trị giả, đúng số segment). Chạy hàm quyết định với path mẫu và từng method của rule.
+2. **Mỗi rule là một test case, với nhiều hình dạng path.** Từ mỗi rule, sinh ra **mọi** hình dạng path mà rule đó có thể đang nhắm tới, không chỉ một mẫu. Ví dụ với rule chỉ có prefix + suffix và không ràng buộc số segment, thử cả:
+   - suffix nằm **ngay sau** prefix (`<prefix><suffix>`);
+   - có một segment id ở giữa;
+   - có nhiều segment ở giữa;
+   - chỉ có prefix.
+
+   Nếu rule có ràng buộc số segment thì thử đúng số đó, cộng thêm ±1. Thay `{id}` bằng giá trị giả. Chạy hàm quyết định với từng path và từng method của rule.
+
+   Lý do: generator chỉ sinh một hình dạng (ví dụ luôn chèn id) sẽ không bao giờ chạm tới các trường hợp rule chồng lên nhau ở dạng path ngắn nhất. Đó chính là chỗ lỗi ưu tiên rule hay nằm.
 3. **Báo cáo 3 loại sai lệch:**
    - **Sai thứ tự ưu tiên:** rule thắng khác rule gốc và mang quyền khác (thường là quyền thấp hơn).
    - **Rơi vào nhánh mặc định:** biến thể path không khớp rule nào. Nếu mặc định là cho qua thì đó là bypass.

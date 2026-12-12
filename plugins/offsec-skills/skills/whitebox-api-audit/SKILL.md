@@ -79,6 +79,8 @@ Trước khi viết báo cáo cuối, chạy bước phản biện theo `agents/
 - danh sách "cần xác minh";
 - danh sách finding dự kiến.
 
+**Chờ verifier xong rồi mới chốt báo cáo.** Nếu verifier chạy nền thì đừng kết thúc lượt làm việc khi nó chưa trả kết quả; báo cáo viết trước bước này chỉ là bản nháp. Nếu không tạo được subagent (lỗi công cụ, lỗi tạm thời) thì thử lại một lần; vẫn lỗi thì làm theo cách 3. Trong báo cáo, ghi rõ bước phản biện đã chạy theo cách nào.
+
 Verifier chạy với context mới, không bị neo vào các finding đã có, và có nhiệm vụ **bác bỏ** từng kết luận bằng input cụ thể. Kết luận nào bị bác bỏ thì chuyển thành finding. Kết luận "cần xác minh" nào mà verifier chứng minh được bằng source hoặc bằng hành vi framework đã biết thì chuyển thành finding đã xác nhận.
 
 ## Bước 6 – Báo cáo

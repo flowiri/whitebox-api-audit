@@ -1,6 +1,6 @@
 {
   "name": "offsec-skills",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Bộ skill kiểm thử bảo mật: whitebox-api-audit (audit source API, báo cáo tiếng Việt kèm subagent audit-verifier) và website-crawler (trace API của web app qua thao tác UI thật, xuất API inventory Excel).",
   "author": {
     "name": "offsec"

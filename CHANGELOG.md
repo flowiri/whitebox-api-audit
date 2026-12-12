@@ -2,6 +2,12 @@
 
 Mỗi lần sửa skill: tăng `version` trong `plugins/offsec-skills/.claude-plugin/plugin.json` và ghi vào đây.
 
+## 2.1.0
+- Bước 3 (`decision-point-exercise.md`): mỗi rule phải được thử với **mọi hình dạng path** mà rule đó có thể nhắm tới (suffix ngay sau prefix, có một id, nhiều id, chỉ prefix; với rule có ràng buộc số segment thì thử đúng số đó và ±1), không chỉ một mẫu. Generator chỉ sinh một dạng thì không chạm tới chỗ các rule chồng lên nhau ở path ngắn nhất.
+- Bước 5: chờ verifier trả kết quả rồi mới chốt báo cáo; không tạo được subagent thì thử lại một lần, sau đó chuyển sang tự phản biện; ghi rõ bước phản biện đã chạy theo cách nào.
+- `audit-verifier`: tự viết phần sinh input khi chạy lại mô phỏng, không dùng lại generator của người audit, để không thừa hưởng điểm mù của nó.
+- Đo trên một bộ dữ liệu nội bộ (n=3 audit đầy đủ và n=5 bài đo tập trung mỗi bản): không kém hơn 2.0.0; bộ dữ liệu đã bão hòa nên chưa đo được mức cải thiện.
+
 ## 2.0.0
 - Đổi tên marketplace và plugin thành `offsec-skills` ; repo GitHub đổi thành `flowiri/offsec-skills` (GitHub chuyển hướng từ tên cũ). Người dùng bản cũ cần gỡ và cài lại (xem README).
 - Skill mới `website-crawler`: trace API qua thao tác UI thật (Claude in Chrome), nguyên tắc an toàn (chỉ liệt kê API ảnh hưởng availability/gửi ra ngoài, tiền tố dữ liệu test, dọn dẹp, không click DOM), playbook thao tác UI, định dạng Excel inventory; script `build_inventory.py` dựng workbook, chia việc N người theo mục trọn vẹn và xuất danh sách `METHOD /path`.
